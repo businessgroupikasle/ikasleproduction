@@ -1,40 +1,56 @@
 /**
- * Centralized SEO configuration and metadata for IKASLÉ Productions.
- * Structured for high-intent discovery, rich search snippets, and OpenGraph sharing.
- * Primary target location: Coimbatore, Tamil Nadu, India.
+ * Centralized SEO configuration and structured data builders for IKASLÉ Productions.
+ * Aligned to the verified live domain with zero keyword cannibalization across routes.
+ * Primary studio location: 1639/ A, 2nd Floor, Hopes, Coimbatore, Tamil Nadu 641004, India.
  */
 
 export const SITE_META = {
   name: 'IKASLÉ Productions',
-  legalName: 'IKASLÉ Productions Studio',
-  url: 'https://ikasleproductions.com',
+  legalName: 'IKASLÉ Productions',
+  url: 'https://ikasleproduction.vercel.app',
   email: 'ikasleproduction@gmail.com',
   phone: '+91 78451 32962',
+  phoneSchema: '+91-78451-32962',
   location: {
+    streetAddress: '1639/ A, 2nd Floor, Hopes',
     city: 'Coimbatore',
     region: 'Tamil Nadu',
-    country: 'India',
+    postalCode: '641004',
+    country: 'IN',
+    countryName: 'India',
+    lat: 11.0168,
+    lng: 76.9558,
   },
-  defaultTitle: 'IKASLÉ Productions — Creative Studio & Film Production in Coimbatore',
+  defaultTitle: 'IKASLÉ Productions — Creative Production Studio in Coimbatore, Tamil Nadu',
   titleTemplate: (pageTitle: string) =>
     pageTitle.includes('IKASLÉ') ? pageTitle : `${pageTitle} — IKASLÉ Productions`,
   defaultDescription:
-    'IKASLÉ Productions is a premier creative studio in Coimbatore, Tamil Nadu specializing in commercial video production, brand films, editorial photography, and digital content creation with cinematic craft.',
+    'IKASLÉ Productions is a full-service creative production studio in Coimbatore, Tamil Nadu delivering commercial video production, brand films, photography, content creation, and creative direction across India.',
   defaultKeywords: [
-    'video production in Coimbatore',
-    'commercial photographer Coimbatore',
-    'creative studio Coimbatore',
-    'film production company Coimbatore',
-    'IKASLÉ Productions',
-    'ad film makers Coimbatore',
-    'editorial photography Coimbatore',
-    'brand campaigns Tamil Nadu',
+    'creative production company Coimbatore',
+    'video production Coimbatore',
+    'commercial photography Coimbatore',
+    'brand films Tamil Nadu',
     'content creation agency Coimbatore',
-    'cinematic storytelling South India',
-    'creative direction Coimbatore',
+    'ad film makers Coimbatore',
+    'product photography studio Coimbatore',
+    'creative direction studio South India',
+    'IKASLÉ Productions',
   ],
-  defaultImage: '/assets/brand/ikasle-mark.svg',
+  defaultImage: '/assets/gallery/canon-cinema-rig.jpg',
+  defaultImageAlt: 'IKASLÉ Productions cinema camera rig on set in Coimbatore',
 } as const
+
+export const SERVICE_AREAS = [
+  { '@type': 'City', name: 'Coimbatore' },
+  { '@type': 'City', name: 'Tiruppur' },
+  { '@type': 'City', name: 'Erode' },
+  { '@type': 'City', name: 'Salem' },
+  { '@type': 'City', name: 'Madurai' },
+  { '@type': 'City', name: 'Chennai' },
+  { '@type': 'State', name: 'Tamil Nadu' },
+  { '@type': 'Country', name: 'India' },
+] as const
 
 export interface PageSEOConfig {
   title: string
@@ -42,371 +58,512 @@ export interface PageSEOConfig {
   keywords: string[]
   canonicalPath: string
   image?: string
+  imageAlt?: string
   type?: 'website' | 'article'
   noindex?: boolean
   structuredData?: Record<string, unknown>
 }
 
+export function buildBreadcrumbSchema(items: Array<{ name: string; path: string }>) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_META.url}${item.path.startsWith('/') ? item.path : `/${item.path}`}`,
+    })),
+  }
+}
+
+export function buildFAQSchema(faqs: ReadonlyArray<{ q: string; a: string }>) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  }
+}
+
+const PROVIDER_REF = {
+  '@type': ['LocalBusiness', 'ProfessionalService'],
+  '@id': `${SITE_META.url}/#organization`,
+  name: SITE_META.name,
+  url: `${SITE_META.url}/`,
+  telephone: SITE_META.phoneSchema,
+  email: SITE_META.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE_META.location.streetAddress,
+    addressLocality: SITE_META.location.city,
+    addressRegion: SITE_META.location.region,
+    postalCode: SITE_META.location.postalCode,
+    addressCountry: SITE_META.location.country,
+  },
+}
+
+/**
+ * Primary keyword mapping (one clear focus per page to prevent cannibalization):
+ * - /                           -> creative production studio in Coimbatore
+ * - /about                      -> about IKASLÉ Productions Coimbatore
+ * - /services                   -> creative production services Tamil Nadu
+ * - /services/photography       -> commercial & product photography Coimbatore
+ * - /services/video-production  -> commercial video production & ad films Coimbatore
+ * - /services/content-creation  -> social media content creation & Reels agency Coimbatore
+ * - /services/creative-solutions-> creative direction & production design Coimbatore
+ * - /portfolio                  -> commercial film & photography portfolio Coimbatore
+ * - /contact                    -> contact video production studio Coimbatore
+ */
 export const PAGE_SEO: Record<string, PageSEOConfig> = {
   home: {
-    title: 'IKASLÉ Productions — Creative Studio & Film Production in Coimbatore',
+    title: 'IKASLÉ Productions — Creative Production Studio in Coimbatore, Tamil Nadu',
     description:
-      'Coimbatore premier creative studio: commercial video production, brand films, editorial photography, and digital content creation with cinema-grade craft.',
+      'Coimbatore creative production studio for commercial video production, brand films, photography, social-first content creation, and creative direction across Tiruppur, Erode, Salem, Madurai, Chennai, and India.',
     keywords: [
-      'video production in Coimbatore',
-      'commercial photographer Coimbatore',
-      'creative studio Coimbatore',
-      'film production company Coimbatore',
+      'creative production studio Coimbatore',
+      'creative agency Tamil Nadu',
+      'brand film production studio Coimbatore',
+      'commercial film and photography Coimbatore',
       'IKASLÉ Productions',
-      'ad film makers Coimbatore',
-      'brand films Tamil Nadu',
-      'content creation agency Coimbatore',
-      'cinematic storytelling South India',
-      'photography studio Coimbatore',
+      'production house South India',
+      'creative studio Tiruppur Erode Salem',
+      'visual storytelling studio Chennai Madurai',
     ],
     canonicalPath: '/',
+    image: '/assets/gallery/canon-cinema-rig.jpg',
+    imageAlt: 'IKASLÉ Productions cinema camera rig inside Coimbatore studio',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'ProfessionalService',
-      name: 'IKASLÉ Productions',
-      url: 'https://ikasleproductions.com/',
-      logo: 'https://ikasleproductions.com/assets/brand/ikasle-mark.svg',
-      image: 'https://ikasleproductions.com/assets/brand/ikasle-mark.svg',
-      description:
-        'IKASLÉ Productions is a premier creative studio in Coimbatore producing commercial films, editorial photography, and digital content with cinematic craft.',
-      telephone: '+91 78451 32962',
-      email: 'ikasleproduction@gmail.com',
+      '@type': ['LocalBusiness', 'ProfessionalService'],
+      '@id': `${SITE_META.url}/#organization`,
+      name: SITE_META.name,
+      url: `${SITE_META.url}/`,
+      logo: `${SITE_META.url}/assets/brand/ikasle-mark.svg`,
+      image: `${SITE_META.url}/assets/gallery/canon-cinema-rig.jpg`,
+      description: SITE_META.defaultDescription,
+      telephone: SITE_META.phoneSchema,
+      email: SITE_META.email,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: 'Coimbatore',
-        addressRegion: 'Tamil Nadu',
-        addressCountry: 'IN',
+        streetAddress: SITE_META.location.streetAddress,
+        addressLocality: SITE_META.location.city,
+        addressRegion: SITE_META.location.region,
+        postalCode: SITE_META.location.postalCode,
+        addressCountry: SITE_META.location.country,
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: '11.0168',
-        longitude: '76.9558',
+        latitude: SITE_META.location.lat,
+        longitude: SITE_META.location.lng,
       },
-      areaServed: [
+      openingHoursSpecification: [
         {
-          '@type': 'City',
-          name: 'Coimbatore',
-        },
-        {
-          '@type': 'State',
-          name: 'Tamil Nadu',
-        },
-        {
-          '@type': 'Country',
-          name: 'India',
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+          opens: '09:00',
+          closes: '19:00',
         },
       ],
+      areaServed: SERVICE_AREAS,
       sameAs: [
         'https://www.instagram.com/ikasleproductions',
         'https://www.youtube.com/@ikasleproductions',
         'https://vimeo.com/ikasleproductions',
         'https://wa.me/917845132962',
       ],
-      priceRange: '$$$',
+      priceRange: '₹₹–₹₹₹',
     },
   },
 
   about: {
-    title: 'About Our Coimbatore Studio — Philosophy, Team & Craft',
+    title: 'About IKASLÉ Productions — Creative Studio & Filmmaking Approach',
     description:
-      'Meet the creative minds and production craft behind IKASLÉ Productions in Coimbatore. Discover our disciplined filmmaking workflow, soundstages, and visual storytelling philosophy.',
+      'Discover how IKASLÉ Productions brings photography, filmmaking, content creation, and creative direction together under one production-minded workflow in Coimbatore, Tamil Nadu.',
     keywords: [
       'about IKASLÉ Productions',
-      'creative studio Coimbatore',
-      'film production team Coimbatore',
-      'cinematography studio Tamil Nadu',
-      'production philosophy',
-      'visual storytelling South India',
-      'creative agency Coimbatore',
+      'filmmaking workflow Coimbatore',
+      'creative production team Tamil Nadu',
+      'production studio Hopes Coimbatore',
+      'visual storytelling philosophy',
     ],
     canonicalPath: '/about',
+    image: '/assets/gallery/creative-studio-session.jpg',
+    imageAlt: 'IKASLÉ Productions creative team planning visual concepts in studio',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'AboutPage',
-      name: 'About IKASLÉ Productions',
-      url: 'https://ikasleproductions.com/about',
-      description:
-        'IKASLÉ Productions brings photography, filmmaking, content, and creative thinking together under one production-minded approach in Coimbatore.',
+      '@graph': [
+        {
+          '@type': 'AboutPage',
+          name: 'About IKASLÉ Productions',
+          url: `${SITE_META.url}/about`,
+          description:
+            'IKASLÉ Productions brings photography, filmmaking, content, and creative thinking together under one production-minded approach in Coimbatore.',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' },
+        ]),
+      ],
     },
   },
 
   services: {
-    title: 'Production Services in Coimbatore — Photography, Film & Content',
+    title: 'Creative Production Services in Tamil Nadu — Photo, Film & Content',
     description:
-      'Explore IKASLÉ Productions services in Coimbatore: Commercial Photography, Cinematic Video Production, Social Content Creation, and Strategic Creative Solutions.',
+      'Full-service production capabilities from Coimbatore across Tamil Nadu and India: Commercial Photography, Video Production, Social Content Creation, and Creative Solutions.',
     keywords: [
-      'video production services Coimbatore',
-      'commercial photography services Coimbatore',
-      'content creation agency Coimbatore',
-      'creative direction services Tamil Nadu',
-      'brand video agency Coimbatore',
-      'post-production color grading Coimbatore',
+      'creative production services Tamil Nadu',
+      'photography and video production services Coimbatore',
+      'corporate and commercial production Chennai Madurai',
+      'brand content production Tiruppur Erode Salem',
+      'end-to-end production house India',
     ],
     canonicalPath: '/services',
+    image: '/assets/services/video-production/cine-wide.jpg',
+    imageAlt: 'Cinema camera setup representing IKASLÉ Productions full-service capabilities',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      serviceType: 'Creative Production & Filmmaking',
-      provider: {
-        '@type': 'ProfessionalService',
-        name: 'IKASLÉ Productions',
-        url: 'https://ikasleproductions.com',
-      },
-      areaServed: {
-        '@type': 'City',
-        name: 'Coimbatore',
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Production Services',
-        itemListElement: [
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Photography',
-              description: 'Commercial, campaign, editorial, and product photography in Coimbatore.',
-            },
+      '@graph': [
+        {
+          '@type': 'Service',
+          serviceType: 'Creative Production & Filmmaking',
+          provider: PROVIDER_REF,
+          areaServed: SERVICE_AREAS,
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'IKASLÉ Productions Services',
+            itemListElement: [
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Photography',
+                  url: `${SITE_META.url}/services/photography`,
+                  description:
+                    'Product, wedding, event, fashion, corporate, commercial, portrait, food, architectural, and industrial photography.',
+                },
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Video Production',
+                  url: `${SITE_META.url}/services/video-production`,
+                  description:
+                    'Commercial films, brand documentaries, promotional videos, editing, sound design, and color grading.',
+                },
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Content Creation',
+                  url: `${SITE_META.url}/services/content-creation`,
+                  description:
+                    'Platform-native vertical Reels, episodic digital series, and modular social content systems.',
+                },
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Creative Solutions',
+                  url: `${SITE_META.url}/services/creative-solutions`,
+                  description:
+                    'Concept development, visual treatments, storyboards, art direction, and production design.',
+                },
+              },
+            ],
           },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Video Production',
-              description: 'Commercial films, brand documentaries, and high-impact motion in Coimbatore.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Content Creation',
-              description: 'Short-form digital content, modular reels, and episodic systems in Coimbatore.',
-            },
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Creative Solutions',
-              description: 'Visual direction, treatments, storyboards, and concept development.',
-            },
-          },
-        ],
-      },
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+        ]),
+      ],
     },
   },
 
   photography: {
-    title: 'Commercial & Editorial Photography Services in Coimbatore',
+    title: 'Commercial, Product & Editorial Photography in Coimbatore',
     description:
-      'High-end commercial, fashion, editorial, portrait, and product photography with precision studio lighting and master-grade retouching based in Coimbatore.',
+      'Specialized photography services in Coimbatore & Tamil Nadu: Product, Wedding, Event, Fashion, Corporate, Commercial, Portrait, Food, Architectural & Industrial photography with color-calibrated retouching.',
     keywords: [
       'commercial photographer Coimbatore',
       'product photography studio Coimbatore',
-      'editorial portrait photography Coimbatore',
-      'fashion photographer Coimbatore',
-      'advertising photography Tamil Nadu',
-      'studio lighting Coimbatore',
-      'retouching and colour grading',
+      'wedding photography Coimbatore',
+      'event photographer Coimbatore',
+      'fashion photography Tamil Nadu',
+      'corporate headshot photography Coimbatore',
+      'editorial portrait photographer Coimbatore',
+      'food photography studio Coimbatore',
+      'architectural photography Tamil Nadu',
+      'industrial photography Coimbatore Tiruppur',
     ],
     canonicalPath: '/services/photography',
-    image: '/assets/services/photography/hero.jpg',
+    image: '/assets/photography/commercial.jpg',
+    imageAlt: 'Commercial studio lighting and camera setup at IKASLÉ Productions Coimbatore',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Photography Services — IKASLÉ Productions Coimbatore',
-      serviceType: 'Commercial & Editorial Photography',
-      provider: {
-        '@type': 'ProfessionalService',
-        name: 'IKASLÉ Productions',
-      },
-      areaServed: {
-        '@type': 'City',
-        name: 'Coimbatore',
-      },
-      description:
-        'Purposeful image-making for brands, products, portraits, and editorial stories — from visual planning through the final grade.',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: 'Photography Services — IKASLÉ Productions',
+          serviceType: 'Commercial, Product & Editorial Photography',
+          provider: PROVIDER_REF,
+          areaServed: SERVICE_AREAS,
+          url: `${SITE_META.url}/services/photography`,
+          description:
+            'Purposeful image-making across 10 specialized disciplines: product, wedding, event, fashion, corporate, commercial, portrait, food, architectural, and industrial photography.',
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: 'Photography Disciplines',
+            itemListElement: [
+              'Product Photography',
+              'Wedding Photography',
+              'Event Photography',
+              'Fashion Photography',
+              'Corporate Photography',
+              'Commercial Photography',
+              'Portrait Photography',
+              'Food Photography',
+              'Architectural Photography',
+              'Industrial Photography',
+            ].map((name) => ({
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name },
+            })),
+          },
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: 'Photography', path: '/services/photography' },
+        ]),
+      ],
     },
   },
 
   videoProduction: {
-    title: 'Cinematic Video Production & Commercial Films in Coimbatore',
+    title: 'Commercial Video Production & Ad Film Makers in Coimbatore',
     description:
-      'Full-spectrum film production based in Coimbatore: high-impact commercial TVCs, brand documentaries, cinematic promotional films, high-speed filming, and theatrical color grading.',
+      'End-to-end video production company in Coimbatore: commercial ad films, brand documentaries, promotional videos, corporate films, cinema camera shoots, sound design, and color grading across Tamil Nadu & India.',
     keywords: [
-      'video production company in Coimbatore',
-      'ad film production Coimbatore',
-      'commercial filmmakers Coimbatore',
-      'brand documentary Tamil Nadu',
-      'promotional video company Coimbatore',
-      'corporate films Coimbatore',
-      'post production colour grading Coimbatore',
+      'video production company Coimbatore',
+      'ad film makers Coimbatore',
+      'commercial video production Tamil Nadu',
+      'brand film production Chennai Madurai',
+      'corporate film makers Coimbatore',
+      'promotional video production Tiruppur Erode',
+      'post production color grading Coimbatore',
+      'cinematic storytelling India',
     ],
     canonicalPath: '/services/video-production',
     image: '/assets/services/video-production/cine-wide.jpg',
+    imageAlt: 'Cinema camera rig under studio spotlight for commercial film production in Coimbatore',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Video Production Services — IKASLÉ Productions Coimbatore',
-      serviceType: 'Commercial Video Production & Filmmaking',
-      provider: {
-        '@type': 'ProfessionalService',
-        name: 'IKASLÉ Productions',
-      },
-      areaServed: {
-        '@type': 'City',
-        name: 'Coimbatore',
-      },
-      description:
-        'End-to-end film production shaped around the idea: treatments, crews, shoots, edits, sound, colour, and delivery.',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: 'Video Production Services — IKASLÉ Productions',
+          serviceType: 'Commercial Video Production & Ad Filmmaking',
+          provider: PROVIDER_REF,
+          areaServed: SERVICE_AREAS,
+          url: `${SITE_META.url}/services/video-production`,
+          description:
+            'End-to-end film production from scripts, treatments, and studio shoots to editing, sound mixing, and color grading.',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: 'Video Production', path: '/services/video-production' },
+        ]),
+      ],
     },
   },
 
   contentCreation: {
-    title: 'Social-First Content Creation & Short-Form Video in Coimbatore',
+    title: 'Social Media Content Creation & Reels Agency in Coimbatore',
     description:
-      'Repeatable, high-engagement content systems for modern brands: Instagram Reels, TikTok campaigns, episodic micro-stories, and modular multi-format assets produced in Coimbatore.',
+      'Social-first content creation agency in Coimbatore: Instagram Reels, vertical 9:16 videos, product launch cutdowns, and repeatable monthly content systems for brands across Tamil Nadu & India.',
     keywords: [
       'content creation agency Coimbatore',
-      'social media video production Coimbatore',
-      'vertical video 9:16 Coimbatore',
       'Instagram Reels production Coimbatore',
-      'brand content agency Tamil Nadu',
-      'creator content systems',
-      'short-form video production',
+      'short-form video agency Tamil Nadu',
+      'vertical 9:16 video production',
+      'social media content studio Coimbatore',
+      'brand content systems India',
+      'digital content production Tiruppur Erode',
     ],
     canonicalPath: '/services/content-creation',
-    image: '/assets/services/content-creation/reels.jpg',
+    image: '/assets/projects/vertical-culture.jpg',
+    imageAlt: 'Vertical 9:16 social content production shoot in studio',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Content Creation Services — IKASLÉ Productions Coimbatore',
-      serviceType: 'Digital & Social Content Creation',
-      provider: {
-        '@type': 'ProfessionalService',
-        name: 'IKASLÉ Productions',
-      },
-      areaServed: {
-        '@type': 'City',
-        name: 'Coimbatore',
-      },
-      description:
-        'A repeatable content system with platform-aware concepts, flexible formats, and a consistent visual voice.',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: 'Content Creation Services — IKASLÉ Productions',
+          serviceType: 'Digital & Social Media Content Creation',
+          provider: PROVIDER_REF,
+          areaServed: SERVICE_AREAS,
+          url: `${SITE_META.url}/services/content-creation`,
+          description:
+            'Repeatable, platform-native content systems built for Instagram Reels, YouTube Shorts, digital campaigns, and multi-format brand storytelling.',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: 'Content Creation', path: '/services/content-creation' },
+        ]),
+      ],
     },
   },
 
   creativeSolutions: {
-    title: 'Creative Direction & Production Design in Coimbatore',
+    title: 'Creative Direction, Concept Development & Production Design',
     description:
-      'Production-led creative direction connecting bold briefs to executable visual worlds: treatments, storyboards, art direction, and comprehensive brand visual systems based in Coimbatore.',
+      'Production-led creative direction in Coimbatore: visual treatments, storyboarding, art direction, campaign concept development, and production design for ambitious brands across India.',
     keywords: [
       'creative direction studio Coimbatore',
-      'concept development Coimbatore',
-      'visual treatments Tamil Nadu',
-      'storyboarding pre-visualization',
+      'concept development agency Tamil Nadu',
+      'visual treatments and storyboards',
       'production design Coimbatore',
-      'brand visual systems',
-      'commercial art direction',
+      'campaign art direction India',
+      'brand visual system studio',
     ],
     canonicalPath: '/services/creative-solutions',
-    image: '/assets/services/creative-solutions/direction.jpg',
+    image: '/assets/gallery/creative-studio-session.jpg',
+    imageAlt: 'Creative direction moodboard and concept planning session at IKASLÉ Productions',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'Service',
-      name: 'Creative Solutions — IKASLÉ Productions Coimbatore',
-      serviceType: 'Creative Direction & Concept Development',
-      provider: {
-        '@type': 'ProfessionalService',
-        name: 'IKASLÉ Productions',
-      },
-      areaServed: {
-        '@type': 'City',
-        name: 'Coimbatore',
-      },
-      description:
-        'Creative direction that connects the brief to a practical, production-ready visual world.',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: 'Creative Solutions — IKASLÉ Productions',
+          serviceType: 'Creative Direction & Production Design',
+          provider: PROVIDER_REF,
+          areaServed: SERVICE_AREAS,
+          url: `${SITE_META.url}/services/creative-solutions`,
+          description:
+            'Creative direction connecting bold briefs to production-ready visual worlds, treatments, storyboards, and art direction.',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Services', path: '/services' },
+          { name: 'Creative Solutions', path: '/services/creative-solutions' },
+        ]),
+      ],
     },
   },
 
   work: {
-    title: 'Portfolio & Selected Works — IKASLÉ Productions Coimbatore',
+    title: 'Portfolio & Selected Works — IKASLÉ Productions',
     description:
-      'Explore our curated portfolio of commercial films, editorial photography, high-speed brand campaigns, and vertical content produced by IKASLÉ Productions in Coimbatore.',
+      'Explore IKASLÉ Productions portfolio across commercial films, editorial photography, brand campaigns, vertical content, and atmospheric visual treatments crafted in Coimbatore.',
     keywords: [
       'commercial film portfolio Coimbatore',
-      'photography portfolio Coimbatore',
-      'director showreel Coimbatore',
-      'brand campaign case studies Tamil Nadu',
-      'cinematic video showcase',
-      'IKASLÉ work portfolio',
+      'photography portfolio Tamil Nadu',
+      'brand campaign showcase',
+      'creative production portfolio India',
+      'IKASLÉ Productions work',
     ],
     canonicalPath: '/portfolio',
+    image: '/assets/projects/kinetic-brand-film.jpg',
+    imageAlt: 'Selected commercial film frame from IKASLÉ Productions portfolio',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: 'Portfolio — IKASLÉ Productions Coimbatore',
-      url: 'https://ikasleproductions.com/portfolio',
-      description:
-        'Explore IKASLÉ Productions selected frames — commercial films, editorial photography, brand campaigns, and creative productions.',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          name: 'Portfolio — IKASLÉ Productions',
+          url: `${SITE_META.url}/portfolio`,
+          description:
+            'Explore IKASLÉ Productions selected frames — commercial films, editorial photography, brand campaigns, and creative productions.',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ]),
+      ],
     },
   },
 
   portfolio: {
-    title: 'Portfolio & Selected Works — IKASLÉ Productions Coimbatore',
+    title: 'Portfolio & Selected Works — IKASLÉ Productions',
     description:
-      'Explore our curated portfolio of commercial films, editorial photography, high-speed brand campaigns, and vertical content produced by IKASLÉ Productions in Coimbatore.',
+      'Explore IKASLÉ Productions portfolio across commercial films, editorial photography, brand campaigns, vertical content, and atmospheric visual treatments crafted in Coimbatore.',
     keywords: [
       'commercial film portfolio Coimbatore',
-      'photography portfolio Coimbatore',
-      'director showreel Coimbatore',
-      'brand campaign case studies Tamil Nadu',
-      'cinematic video showcase',
-      'IKASLÉ work portfolio',
+      'photography portfolio Tamil Nadu',
+      'brand campaign showcase',
+      'creative production portfolio India',
+      'IKASLÉ Productions work',
     ],
     canonicalPath: '/portfolio',
+    image: '/assets/projects/kinetic-brand-film.jpg',
+    imageAlt: 'Selected commercial film frame from IKASLÉ Productions portfolio',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: 'Portfolio — IKASLÉ Productions Coimbatore',
-      url: 'https://ikasleproductions.com/portfolio',
-      description:
-        'Explore IKASLÉ Productions selected frames — commercial films, editorial photography, brand campaigns, and creative productions.',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          name: 'Portfolio — IKASLÉ Productions',
+          url: `${SITE_META.url}/portfolio`,
+          description:
+            'Explore IKASLÉ Productions selected frames — commercial films, editorial photography, brand campaigns, and creative productions.',
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+        ]),
+      ],
     },
   },
 
   contact: {
-    title: 'Contact Our Coimbatore Production Studio — Start a Project',
+    title: 'Contact IKASLÉ Productions — Book a Shoot in Coimbatore',
     description:
-      'Commission your next project with IKASLÉ Productions in Coimbatore, Tamil Nadu. Inquire about commercial video shoots, editorial photo sessions, or creative direction scoping.',
+      'Start a photography, commercial film, social content, or creative direction project with IKASLÉ Productions at 1639/ A, 2nd Floor, Hopes, Coimbatore 641004. Call +91 78451 32962.',
     keywords: [
-      'hire video production company Coimbatore',
-      'commercial photographer contact Coimbatore',
-      'film production Coimbatore phone',
+      'contact video production studio Coimbatore',
+      'book commercial photographer Coimbatore',
+      'film studio Hopes Coimbatore',
+      'IKASLÉ Productions phone WhatsApp',
       'production inquiry Tamil Nadu',
-      'IKASLÉ Productions contact Coimbatore',
-      'Coimbatore film studio soundstage',
     ],
     canonicalPath: '/contact',
+    image: '/assets/gallery/canon-cinema-rig.jpg',
+    imageAlt: 'Contact IKASLÉ Productions studio in Hopes, Coimbatore',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'ContactPage',
-      name: 'Contact IKASLÉ Productions Coimbatore',
-      url: 'https://ikasleproductions.com/contact',
-      description:
-        'Start a photography, commercial film, brand campaign, or creative production with IKASLÉ Productions in Coimbatore, Tamil Nadu.',
+      '@graph': [
+        {
+          '@type': 'ContactPage',
+          name: 'Contact IKASLÉ Productions',
+          url: `${SITE_META.url}/contact`,
+          description:
+            'Commission commercial films, photography, content creation, and creative direction with IKASLÉ Productions in Coimbatore, Tamil Nadu.',
+          mainEntity: PROVIDER_REF,
+        },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Contact', path: '/contact' },
+        ]),
+      ],
     },
   },
 
   privacy: {
     title: 'Privacy Policy',
     description:
-      'Read the privacy policy of IKASLÉ Productions. Learn how we handle, protect, and respect your personal information.',
+      'Read the privacy policy of IKASLÉ Productions to learn how your personal and project enquiry information is handled and safeguarded.',
     keywords: ['privacy policy', 'IKASLÉ Productions privacy', 'data protection'],
     canonicalPath: '/privacy-policy',
   },
@@ -414,14 +571,14 @@ export const PAGE_SEO: Record<string, PageSEOConfig> = {
   terms: {
     title: 'Terms & Conditions',
     description:
-      'Review the commercial engagement terms, client production agreements, and usage conditions for IKASLÉ Productions.',
+      'Review the commercial engagement terms, intellectual property policies, and production conditions for IKASLÉ Productions.',
     keywords: ['terms and conditions', 'production terms of service', 'client agreement'],
     canonicalPath: '/terms-and-conditions',
   },
 
   notFound: {
     title: '404 — Frame Not Found',
-    description: 'The requested page or shot did not make the final cut. Return to the home feed.',
+    description: 'The requested page or shot did not make the final cut. Return to the home page.',
     keywords: ['404 not found'],
     canonicalPath: '/404',
     noindex: true,
@@ -429,7 +586,8 @@ export const PAGE_SEO: Record<string, PageSEOConfig> = {
 }
 
 /**
- * Helper to generate SEO metadata for individual portfolio project detail pages.
+ * Helper to generate SEO metadata + BreadcrumbList + CreativeWork schema
+ * for individual portfolio project detail pages.
  */
 export function getProjectSEO(project: {
   slug: string
@@ -439,35 +597,43 @@ export function getProjectSEO(project: {
   image?: string
   tagline?: string
 }): PageSEOConfig {
+  const imagePath = project.image ?? SITE_META.defaultImage
   return {
-    title: `${project.title} — ${project.category} Portfolio Case Study`,
-    description: `${project.summary} ${project.tagline ? project.tagline : ''} Produced by IKASLÉ Productions, Coimbatore.`.trim(),
+    title: `${project.title} — ${project.category} Case Study`,
+    description: `${project.summary} ${project.tagline ? project.tagline : ''} Crafted by IKASLÉ Productions, Coimbatore.`.trim(),
     keywords: [
       project.title,
       project.category,
-      'case study',
-      'commercial production Coimbatore',
-      'IKASLÉ Productions',
-      'cinematic showcase Tamil Nadu',
+      'creative production case study',
+      'IKASLÉ Productions Coimbatore',
+      'commercial showcase Tamil Nadu',
     ],
     canonicalPath: `/work/${project.slug}`,
-    image: project.image,
+    image: imagePath,
+    imageAlt: `${project.title} — ${project.category} by IKASLÉ Productions`,
     type: 'article',
     structuredData: {
       '@context': 'https://schema.org',
-      '@type': 'CreativeWork',
-      name: project.title,
-      headline: project.title,
-      description: project.summary,
-      image: project.image ? `https://ikasleproductions.com${project.image}` : undefined,
-      creator: {
-        '@type': 'Organization',
-        name: 'IKASLÉ Productions',
-        location: {
-          '@type': 'Place',
-          name: 'Coimbatore, Tamil Nadu, India',
+      '@graph': [
+        {
+          '@type': 'CreativeWork',
+          name: project.title,
+          headline: project.title,
+          description: project.summary,
+          genre: project.category,
+          image: `${SITE_META.url}${imagePath}`,
+          creator: {
+            '@type': 'Organization',
+            '@id': `${SITE_META.url}/#organization`,
+            name: SITE_META.name,
+          },
         },
-      },
+        buildBreadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Portfolio', path: '/portfolio' },
+          { name: project.title, path: `/work/${project.slug}` },
+        ]),
+      ],
     },
   }
 }

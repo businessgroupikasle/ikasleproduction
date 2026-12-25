@@ -102,7 +102,7 @@ export function Hero() {
           <span className="accent">WE CREATE IMPACT.</span>
         </h1>
         <p className="hero-copy">
-          Based in Coimbatore, Tamil Nadu — from powerful brand films to striking commercial photography, we transform ideas into cinematic experiences across South India.
+          From Coimbatore to brands across Tamil Nadu and India — we produce commercial films, editorial and product photography, social-first content, and creative direction built to leave a lasting impression.
         </p>
         <div className="hero-actions">
           <ButtonLink to="/portfolio">Explore portfolio</ButtonLink>

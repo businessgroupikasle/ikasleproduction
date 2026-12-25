@@ -362,7 +362,7 @@ export default function Work() {
                 <div className="work-tile-media-wrap" onPointerMove={trackPointer}>
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.category} by IKASLÉ Productions`}
                     className="work-tile-img"
                     loading="lazy"
                     decoding="async"
@@ -460,7 +460,7 @@ export default function Work() {
               <div key={activeSpotlight.slug} className="work-spotlight-preview-wrap work-hud">
                 <img
                   src={activeSpotlight.image}
-                  alt={activeSpotlight.title}
+                  alt={`${activeSpotlight.title} — ${activeSpotlight.category} spotlight preview`}
                   className="work-spotlight-preview-img"
                 />
                 <span className="work-spotlight-hud-badge">
@@ -553,7 +553,7 @@ export default function Work() {
                   <div className="film-frame-media">
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={`${project.title} — ${project.category} by IKASLÉ Productions`}
                       className="film-frame-img"
                       loading="lazy"
                       decoding="async"
@@ -792,7 +792,7 @@ export default function Work() {
               <div className="work-modal-viewport">
                 <img
                   src={inspectModalProject.image}
-                  alt={inspectModalProject.title}
+                  alt={`${inspectModalProject.title} — ${inspectModalProject.category} frame inspector preview`}
                   className="work-modal-img"
                 />
 

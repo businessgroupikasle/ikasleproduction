@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ikasleproductions.com/sitemap.xml
+Sitemap: https://ikasleproduction.vercel.app/sitemap.xml

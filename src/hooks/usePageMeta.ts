@@ -4,6 +4,7 @@ import { SITE_META, type PageSEOConfig } from '../data/seo'
 export interface PageMetaOptions {
   keywords?: string | string[]
   image?: string
+  imageAlt?: string
   type?: 'website' | 'article'
   canonicalPath?: string
   noindex?: boolean
@@ -86,11 +87,14 @@ export function usePageMeta(title: string, description: string, options?: PageMe
     const fullImageUrl = rawImage.startsWith('http') ? rawImage : `${SITE_META.url}${rawImage.startsWith('/') ? rawImage : `/${rawImage}`}`
 
     // 7. OpenGraph
+    const imageAlt = options?.imageAlt ?? SITE_META.defaultImageAlt
     setMetaTag('meta[property="og:title"]', 'property', 'og:title', fullTitle)
     setMetaTag('meta[property="og:description"]', 'property', 'og:description', description)
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', options?.type ?? 'website')
     setMetaTag('meta[property="og:url"]', 'property', 'og:url', canonicalUrl)
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', fullImageUrl)
+    setMetaTag('meta[property="og:image:alt"]', 'property', 'og:image:alt', imageAlt)
+    setMetaTag('meta[property="og:locale"]', 'property', 'og:locale', 'en_IN')
     setMetaTag('meta[property="og:site_name"]', 'property', 'og:site_name', SITE_META.name)
 
     // 8. Twitter Cards
@@ -98,6 +102,7 @@ export function usePageMeta(title: string, description: string, options?: PageMe
     setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', fullTitle)
     setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', description)
     setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', fullImageUrl)
+    setMetaTag('meta[name="twitter:image:alt"]', 'name', 'twitter:image:alt', imageAlt)
 
     // 9. Structured Data JSON-LD
     setStructuredData(options?.structuredData)
@@ -109,6 +114,7 @@ export function usePageMeta(title: string, description: string, options?: PageMe
     description,
     options?.keywords,
     options?.image,
+    options?.imageAlt,
     options?.type,
     options?.canonicalPath,
     options?.noindex,
@@ -123,6 +129,7 @@ export function usePageSEO(config: PageSEOConfig) {
   usePageMeta(config.title, config.description, {
     keywords: config.keywords,
     image: config.image,
+    imageAlt: config.imageAlt,
     type: config.type,
     canonicalPath: config.canonicalPath,
     noindex: config.noindex,

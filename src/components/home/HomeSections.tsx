@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { motion, useInView } from 'motion/react'
-import { ArrowRight, Check, Film, Mail, MapPin, Plus } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, Film, Layers, Mail, MapPin, Plus, ShieldCheck, Sparkles, Video } from 'lucide-react'
 import { Link } from 'react-router'
 import { process, projects, services } from '../../data/site'
 import { revealDelay, useReveal } from '../../hooks/useReveal'
@@ -85,13 +85,13 @@ export function AboutSection() {
       <SectionHead index="02" eyebrow="About" title="WE TURN IDEAS INTO VISUAL EXPERIENCES." />
       <div className="about-grid">
         <p className="about-lede" data-reveal>
-          Based in Coimbatore, IKASLÉ is a leading creative production studio for commercial photography, cinematic brand films, modular digital content, and visionary art direction.
+          Headquartered in Coimbatore, IKASLÉ Productions is a full-service creative production studio delivering commercial photography, brand films, social-first content systems, and creative direction for ambitious brands across Tamil Nadu and India.
         </p>
         <div className="about-panel glass" data-reveal style={revealDelay(2)} onPointerMove={trackPointer}>
           <span className="fx-spot" aria-hidden="true" />
-          <span>COIMBATORE HUB & REGIONAL PRODUCTION</span>
+          <span>COIMBATORE STUDIO · TAMIL NADU & INDIA</span>
           <p>
-            From our dedicated production base in Coimbatore to on-location crews across Tamil Nadu and South India, we unite concept, cinema cameras, and master-grade finishing into one disciplined workflow.
+            From our studio base in Hopes, Coimbatore to on-location shoots across Tiruppur, Erode, Salem, Madurai, and Chennai, we unite concept, production crews, and master-grade finishing under one disciplined workflow.
           </p>
           <ButtonLink to="/about" secondary>
             Meet the studio
@@ -188,7 +188,14 @@ export function WorkSection() {
                 onPointerMove={trackPointer}
               >
                 {image ? (
-                  <img src={image} alt="" className="gallery-tile-img" loading="lazy" decoding="async" draggable={false} />
+                  <img
+                    src={image}
+                    alt={`${project.title} — ${project.category} concept by IKASLÉ Productions`}
+                    className="gallery-tile-img"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                  />
                 ) : (
                   <>
                     <span className="project-grain" />
@@ -300,92 +307,39 @@ export function Statement() {
 
 const CLIENT_COMPANIES = [
   {
-    name: 'Aero Dynamics',
-    sector: 'Automotive & Velocity',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <path d="M8 36L24 10L40 36L24 28L8 36Z" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
-        <path d="M24 10V28" stroke="currentColor" strokeWidth="2" strokeDasharray="3 3" />
-      </svg>
-    ),
+    name: 'Getr Events',
+    sector: 'Events & Celebrations',
+    src: '/assets/client_logos/getr-events-coimbatore-logo.svg',
+    wrapClass: 'client-logo-wrap has-light-surface',
+    logoClass: 'client-logo-img',
   },
   {
-    name: 'Cadence',
-    sector: 'High-Performance Athletics',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <circle cx="16" cy="24" r="10" stroke="currentColor" strokeWidth="2.4" />
-        <circle cx="32" cy="24" r="10" stroke="currentColor" strokeWidth="2.4" />
-        <path d="M16 14C20 18 28 18 32 14" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M16 34C20 30 28 30 32 34" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-      </svg>
-    ),
+    name: 'Kongu Masala',
+    sector: 'Catering & Cuisine',
+    src: '/assets/client_logos/kongu-masala-catering-logo.svg',
+    wrapClass: 'client-logo-wrap',
+    logoClass: 'client-logo-img',
   },
   {
-    name: 'Lumina Luxury',
-    sector: 'Haute Horlogerie & Fashion',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <path d="M24 6L28.5 19.5L42 24L28.5 28.5L24 42L19.5 28.5L6 24L19.5 19.5L24 6Z" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" />
-        <circle cx="24" cy="24" r="3.5" fill="currentColor" />
-      </svg>
-    ),
+    name: 'Giftery',
+    sector: 'Corporate & Brand Gifting',
+    src: '/assets/client_logos/giftery-brand-gifting-logo.png',
+    wrapClass: 'client-logo-wrap',
+    logoClass: 'client-logo-img is-invert-white',
   },
   {
-    name: 'Vanguard',
-    sector: 'Industrial Design & Hardware',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <path d="M10 12L24 38L38 12" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M16 12L24 28L32 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    ),
+    name: 'Uzhavar Connect',
+    sector: 'Agriculture & Farm Land',
+    src: '/assets/client_logos/uzhavar-connect-agriculture-logo.png',
+    wrapClass: 'client-logo-wrap',
+    logoClass: 'client-logo-img is-square',
   },
   {
-    name: 'Pulse Media',
-    sector: 'Streaming & Digital Platforms',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <rect x="8" y="20" width="4" height="8" rx="2" fill="currentColor" />
-        <rect x="16" y="14" width="4" height="20" rx="2" fill="currentColor" />
-        <rect x="24" y="8" width="4" height="32" rx="2" fill="currentColor" />
-        <rect x="32" y="16" width="4" height="16" rx="2" fill="currentColor" />
-        <rect x="40" y="22" width="4" height="4" rx="2" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Aether Cinema',
-    sector: 'Feature Films & Narrative',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <circle cx="24" cy="24" r="16" stroke="currentColor" strokeWidth="2.4" />
-        <path d="M14 18L30 14L34 30L18 34L14 18Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-        <circle cx="24" cy="24" r="3.5" stroke="currentColor" strokeWidth="2" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Kinetix Studios',
-    sector: 'Broadcast VFX & Technology',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <path d="M24 8L38 16V32L24 40L10 32V16L24 8Z" stroke="currentColor" strokeWidth="2.4" strokeLinejoin="round" />
-        <path d="M24 8V40" stroke="currentColor" strokeWidth="2" />
-        <path d="M10 16L38 32" stroke="currentColor" strokeWidth="2" />
-        <path d="M38 16L10 32" stroke="currentColor" strokeWidth="2" />
-      </svg>
-    ),
-  },
-  {
-    name: 'Solaria',
-    sector: 'Clean Tech & Innovation',
-    logo: (
-      <svg viewBox="0 0 48 48" fill="none" className="client-svg" aria-hidden="true">
-        <circle cx="24" cy="24" r="9" stroke="currentColor" strokeWidth="2.4" />
-        <path d="M24 6V11M24 37V42M6 24H11M37 24H42M11.3 11.3L14.8 14.8M33.2 33.2L36.7 36.7M11.3 36.7L14.8 33.2M33.2 14.8L36.7 11.3" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
-      </svg>
-    ),
+    name: 'BNI Landmark',
+    sector: 'Business Networking',
+    src: '/assets/client_logos/bni-landmark-coimbatore-logo.png',
+    wrapClass: 'client-logo-wrap',
+    logoClass: 'client-logo-img is-square',
   },
 ]
 
@@ -404,16 +358,16 @@ export function ClientsSection() {
             onPointerMove={trackPointer}
           >
             <div className="client-card-inner">
-              <div className="client-logo-wrap" aria-label={`${client.name} logo`}>
-                {client.logo}
+              <div className={client.wrapClass} aria-label={`${client.name} logo`}>
+                <img
+                  src={client.src}
+                  alt={`${client.name} — ${client.sector} client logo`}
+                  className={client.logoClass}
+                />
               </div>
               <div className="client-info">
                 <span className="client-name">{client.name}</span>
                 <span className="client-sector">{client.sector}</span>
-              </div>
-              <div className="client-verified-tag">
-                <Check size={11} aria-hidden="true" />
-                <span>Verified Client</span>
               </div>
             </div>
           </div>
@@ -531,7 +485,7 @@ export function ContactSection() {
         <i />
         <i />
       </div>
-      <SectionHead index="07" eyebrow="Contact" title="LET'S CREATE SOMETHING UNFORGETTABLE." />
+      <SectionHead index="09" eyebrow="Contact" title="LET'S CREATE SOMETHING UNFORGETTABLE." />
       <div className="contact-layout">
         <div className="contact-info-col" data-reveal>
           <p className="contact-lede">Tell us what you want to make, who it needs to move, and where it needs to live.</p>
@@ -762,6 +716,111 @@ export function ContactSection() {
   )
 }
 
+const WHY_CHOOSE_PILLARS = [
+  {
+    index: '01',
+    icon: Sparkles,
+    title: 'Concept Close to the Camera',
+    text: 'Creative direction and production live in the same room—so every treatment, moodboard, and shot list is built to be shot cleanly and look extraordinary.',
+  },
+  {
+    index: '02',
+    icon: Video,
+    title: 'Integrated Photo & Film Crew',
+    text: 'Commission commercial video and still photography together in a single coordinated shoot with unified lighting, art direction, and color grading.',
+  },
+  {
+    index: '03',
+    icon: Layers,
+    title: 'Built for Every Platform',
+    text: 'Master deliverables exported cleanly across widescreen 16:9 / 2.39:1 films, 4:5 editorial feeds, and 9:16 vertical Reels & Shorts.',
+  },
+  {
+    index: '04',
+    icon: ShieldCheck,
+    title: 'Clear, On-Schedule Workflow',
+    text: 'Six structured production stages from discovery brief to final master delivery, with private timestamped review rounds and zero guesswork.',
+  },
+] as const
+
+const HOME_FAQS = [
+  {
+    q: 'What services does IKASLÉ Productions offer in Coimbatore?',
+    a: 'We deliver four integrated production disciplines: Commercial & Editorial Photography (across product, wedding, event, fashion, corporate, portrait, food, architectural, and industrial shoots), Video Production & Ad Films, Social-First Content Creation (Reels & short-form systems), and Creative Direction & Production Design.',
+  },
+  {
+    q: 'Do you travel outside Coimbatore for shoots?',
+    a: 'Yes. While our studio base is in Hopes, Coimbatore (641004), our production teams regularly travel across Tiruppur, Erode, Salem, Madurai, Chennai, Tamil Nadu, and pan-India locations.',
+  },
+  {
+    q: 'Can we book photography and video production together?',
+    a: 'Yes. Running synchronized dual-discipline shoots lets us capture your master brand film alongside campaign stills on the same set—saving time, budget, and preserving a single cohesive visual identity.',
+  },
+  {
+    q: 'How far in advance should we schedule a production?',
+    a: 'For commercial films and multi-day shoots, 3 to 6 weeks gives the best window for treatments, casting, and location planning. For urgent product or social shoots, message us on WhatsApp and we will confirm crew availability.',
+  },
+] as const
+
+export function WhyChooseSection() {
+  return (
+    <section id="why-us" className="section why-section">
+      <SectionHead index="07" eyebrow="Why Choose Us" title="CRAFTED WITH PRODUCTION DISCIPLINE." />
+      <p className="clients-lede" data-reveal>
+        Great ideas deserve execution that respects both the creative vision and the business outcome.
+      </p>
+      <div className="why-grid" data-reveal style={revealDelay(1)}>
+        {WHY_CHOOSE_PILLARS.map((pillar) => {
+          const Icon = pillar.icon
+          return (
+            <article key={pillar.index} className="why-card glass" onPointerMove={trackPointer}>
+              <div className="why-card-top">
+                <span className="why-index">{pillar.index}</span>
+                <Icon size={20} className="why-icon" aria-hidden="true" />
+              </div>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.text}</p>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
+export function HomeFaqSection() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0)
+
+  return (
+    <section id="faq" className="section home-faq-section" aria-label="Frequently Asked Questions">
+      <SectionHead index="08" eyebrow="FAQ" title="QUESTIONS, ANSWERED." />
+      <div className="home-faq-list" data-reveal style={revealDelay(1)}>
+        {HOME_FAQS.map((item, idx) => {
+          const isOpen = openIndex === idx
+          return (
+            <div key={item.q} className={`home-faq-item glass ${isOpen ? 'is-open' : ''}`}>
+              <button
+                type="button"
+                className="home-faq-trigger"
+                aria-expanded={isOpen}
+                onClick={() => setOpenIndex(isOpen ? null : idx)}
+              >
+                <span>{item.q}</span>
+                <ChevronDown size={18} className="home-faq-chevron" aria-hidden="true" />
+              </button>
+              {isOpen && (
+                <div className="home-faq-body">
+                  <p>{item.a}</p>
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+    </section>
+  )
+}
+
 export function HomeContent() {
   const flowRef = useRef<HTMLDivElement>(null)
   useReveal(flowRef)
@@ -776,6 +835,8 @@ export function HomeContent() {
       <ProcessSection />
       <Statement />
       <ClientsSection />
+      <WhyChooseSection />
+      <HomeFaqSection />
       <ContactSection />
     </div>
   )

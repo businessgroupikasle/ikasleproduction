@@ -43,6 +43,16 @@ export default function ProjectDetail() {
   const year = richProject?.year ?? fallbackProject?.year ?? '2025'
   const image = richProject?.image ?? (fallbackProject && 'image' in fallbackProject ? (fallbackProject.image as string) : undefined)
 
+  const categoryToService: Record<string, { slug: string; label: string }> = {
+    'Commercial Films': { slug: 'video-production', label: 'Video Production' },
+    Photography: { slug: 'photography', label: 'Photography' },
+    'Brand Campaigns': { slug: 'creative-solutions', label: 'Creative Solutions' },
+    'Social Content': { slug: 'content-creation', label: 'Content Creation' },
+    'Creative Productions': { slug: 'video-production', label: 'Video Production' },
+  }
+  const relatedService = categoryToService[category] ?? { slug: 'services', label: 'All Services' }
+  const relatedServiceHref = relatedService.slug === 'services' ? '/services' : `/services/${relatedService.slug}`
+
   // Next and previous projects for navigation
   const currentIndex = WORK_PROJECTS.findIndex((p) => p.slug === slug)
   const nextProject = currentIndex >= 0 ? WORK_PROJECTS[(currentIndex + 1) % WORK_PROJECTS.length] : WORK_PROJECTS[0]
@@ -105,7 +115,11 @@ export default function ProjectDetail() {
           <p>
             From the initial treatment through to the final deliverable, this project was developed
             under IKASLÉ's unified production system—ensuring technical precision, nuanced lighting,
-            and an authentic visual signature.
+            and an authentic visual signature. Explore our{' '}
+            <Link to={relatedServiceHref} style={{ color: '#c4a2ff', textDecoration: 'underline', textUnderlineOffset: '3px' }}>
+              {relatedService.label} services in Coimbatore
+            </Link>{' '}
+            to plan a similar production.
           </p>
 
           {/* Deliverables List */}

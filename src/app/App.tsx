@@ -19,13 +19,26 @@ export default function App() {
     if (import.meta.env?.MODE === 'test') {
       return false
     }
-    return true
+    try {
+      return sessionStorage.getItem('ikasle_intro_seen') !== '1'
+    } catch {
+      return true
+    }
   })
+
+  const handleIntroComplete = () => {
+    try {
+      sessionStorage.setItem('ikasle_intro_seen', '1')
+    } catch {
+      // Ignore storage errors in restricted browsing modes
+    }
+    setShowIntro(false)
+  }
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.24 }}>
-      {showIntro && <CinemaPreloader duration={2000} onComplete={() => setShowIntro(false)} />}
-      <Suspense fallback={<CinemaPreloader duration={2000} />}>
+      {showIntro && <CinemaPreloader duration={2000} onComplete={handleIntroComplete} />}
+      <Suspense fallback={<div className="page-loader" aria-busy="true" aria-label="Loading page" />}>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />

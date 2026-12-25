@@ -31,7 +31,7 @@ export function Footer() {
           <div className="footer-col footer-col-brand footer-lead">
             <Brand />
             <p className="footer-mission">
-              Creative production for ideas that deserve to be felt, not just seen. Shaped frame by frame with purposeful direction and visual craft.
+              Commercial films, photography, digital content, and creative direction—produced in Coimbatore with clarity, discipline, and visual craft.
             </p>
 
             <div className="footer-meta-cards">

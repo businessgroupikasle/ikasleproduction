@@ -16,7 +16,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { usePageSEO } from '../hooks/usePageMeta'
-import { PAGE_SEO } from '../data/seo'
+import { buildFAQSchema, PAGE_SEO } from '../data/seo'
 import { LensArt } from '../components/fx/LensArt'
 import { ButtonLink } from '../components/ui/ButtonLink'
 import { PhoneInput } from '../components/ui/PhoneInput'
@@ -89,8 +89,19 @@ interface SubmittedSlate {
   date: string
 }
 
+const CONTACT_SEO = {
+  ...PAGE_SEO.contact,
+  structuredData: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...((PAGE_SEO.contact.structuredData as { '@graph'?: Record<string, unknown>[] } | undefined)?.['@graph'] ?? []),
+      buildFAQSchema(FAQ_ITEMS),
+    ],
+  },
+}
+
 export default function Contact() {
-  usePageSEO(PAGE_SEO.contact)
+  usePageSEO(CONTACT_SEO)
 
   const [searchParams] = useSearchParams()
   const initialService = searchParams.get('service') ?? 'video-production'

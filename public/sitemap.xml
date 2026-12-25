@@ -1,95 +1,106 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Core Main Pages -->
+  <!-- Core Canonical Pages -->
   <url>
-    <loc>https://ikasleproductions.com/</loc>
+    <loc>https://ikasleproduction.vercel.app/</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/about</loc>
+    <loc>https://ikasleproduction.vercel.app/about</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/services</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://ikasleproductions.com/portfolio</loc>
+    <loc>https://ikasleproduction.vercel.app/services</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/work</loc>
+    <loc>https://ikasleproduction.vercel.app/portfolio</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/contact</loc>
+    <loc>https://ikasleproduction.vercel.app/contact</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.90</priority>
   </url>
 
-  <!-- Service Detail Pages -->
+  <!-- Service Detail Pages (Primary SEO Landing Pages) -->
   <url>
-    <loc>https://ikasleproductions.com/services/photography</loc>
+    <loc>https://ikasleproduction.vercel.app/services/photography</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/services/video-production</loc>
+    <loc>https://ikasleproduction.vercel.app/services/video-production</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/services/content-creation</loc>
+    <loc>https://ikasleproduction.vercel.app/services/content-creation</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/services/creative-solutions</loc>
+    <loc>https://ikasleproduction.vercel.app/services/creative-solutions</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
-  </url>
-
-  <!-- Work Project Detail Pages -->
-  <url>
-    <loc>https://ikasleproductions.com/work/kinetic-brand-film</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://ikasleproductions.com/work/human-light</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://ikasleproductions.com/work/objects-in-motion</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://ikasleproductions.com/work/vertical-culture</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://ikasleproductions.com/work/after-dark</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.90</priority>
   </url>
 
-  <!-- Legal Documents -->
+  <!-- Portfolio Project Case Studies (Canonical /work/* URLs) -->
   <url>
-    <loc>https://ikasleproductions.com/privacy-policy</loc>
+    <loc>https://ikasleproduction.vercel.app/work/kinetic-brand-film</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://ikasleproduction.vercel.app/work/human-light</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://ikasleproduction.vercel.app/work/objects-in-motion</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://ikasleproduction.vercel.app/work/vertical-culture</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://ikasleproduction.vercel.app/work/after-dark</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- Legal Pages -->
+  <url>
+    <loc>https://ikasleproduction.vercel.app/privacy-policy</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.30</priority>
   </url>
   <url>
-    <loc>https://ikasleproductions.com/terms-and-conditions</loc>
+    <loc>https://ikasleproduction.vercel.app/terms-and-conditions</loc>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <priority>0.30</priority>
   </url>
 </urlset>
