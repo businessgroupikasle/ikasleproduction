@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { motion, useInView } from 'motion/react'
-import { ArrowRight, Check, ChevronDown, Film, Layers, Mail, MapPin, Plus, ShieldCheck, Sparkles, Video } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, ChevronLeft, ChevronRight, Film, Layers, Mail, MapPin, Plus, ShieldCheck, Sparkles, Video } from 'lucide-react'
 import { Link } from 'react-router'
 import { process, projects, services } from '../../data/site'
 import { revealDelay, useReveal } from '../../hooks/useReveal'
@@ -46,8 +46,17 @@ function SectionHead({ index, eyebrow, title }: { index: string; eyebrow: string
 
 export function Showreel() {
   const sectionRef = useRef<HTMLElement>(null)
+  const reelTrackRef = useRef<HTMLDivElement>(null)
   const isNear = useInView(sectionRef, { once: true, margin: '240px' })
   const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768
+
+  const scrollReels = (direction: -1 | 1) => {
+    const track = reelTrackRef.current
+    if (!track) return
+    const card = track.querySelector<HTMLElement>('.featured-reel-embed')
+    const step = (card?.offsetWidth ?? 340) + 20
+    track.scrollBy({ left: direction * step, behavior: 'smooth' })
+  }
 
   return (
     <section id="showreel" ref={sectionRef} className="section showreel">
@@ -75,33 +84,112 @@ export function Showreel() {
         </div>
       </div>
 
-      {/* Featured Instagram Reel Embed */}
+      {/* Featured Instagram Reels & Posts Carousel */}
       <div className="featured-reel-row" data-reveal style={revealDelay(2)}>
-        <div className="featured-reel-copy">
-          <p className="eyebrow">FEATURED REEL / INSTAGRAM</p>
-          <h3>Latest Motion Work on Reels.</h3>
-          <p>
-            A featured collaboration with <strong>Nithya&apos;s Blushing Brides</strong> (@nithyasblushingbrides), framed natively for vertical 9:16 viewing.
-          </p>
-          <a
-            href="https://www.instagram.com/reel/DhVilT7gAdB/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="button"
-          >
-            Watch on Instagram <ArrowRight size={16} aria-hidden="true" />
-          </a>
+        <div className="featured-reel-head">
+          <div className="featured-reel-copy">
+            <p className="eyebrow">FEATURED ON INSTAGRAM</p>
+            <h3>Latest Motion Work &amp; Posts.</h3>
+            <p>
+              Selected Instagram reels and posts showcasing our recent visual production work, including a featured collaboration with <strong>Nithya&apos;s Blushing Brides</strong> (@nithyasblushingbrides).
+            </p>
+          </div>
+          <div className="featured-reel-controls">
+            <a
+              href="https://www.instagram.com/p/DhIoil-i8WZ/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button"
+            >
+              View on Instagram <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <div className="featured-reel-arrows" role="group" aria-label="Instagram carousel controls">
+              <button
+                type="button"
+                className="featured-reel-arrow"
+                aria-label="Previous Instagram post"
+                onClick={() => scrollReels(-1)}
+              >
+                <ChevronLeft size={18} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="featured-reel-arrow"
+                aria-label="Next Instagram post"
+                onClick={() => scrollReels(1)}
+              >
+                <ChevronRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="featured-reel-embed glass">
-          <iframe
-            src="https://www.instagram.com/reel/DhVilT7gAdB/embed/captioned/"
-            title="Instagram Reel by Nithya's Blushing Brides"
-            loading="lazy"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-            scrolling="no"
-            className="featured-reel-iframe"
-          />
+        <div ref={reelTrackRef} className="featured-reel-embeds" role="region" aria-label="Featured Instagram posts carousel">
+          <div className="featured-reel-embed glass">
+            <iframe
+              src="https://www.instagram.com/reel/DhVilT7gAdB/embed/captioned/"
+              title="Instagram Reel by Nithya's Blushing Brides"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              scrolling="no"
+              className="featured-reel-iframe"
+            />
+          </div>
+          <div className="featured-reel-embed glass">
+            <iframe
+              src="https://www.instagram.com/reel/DhVUd-vhf9Z/embed/captioned/"
+              title="Featured Instagram Reel"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              scrolling="no"
+              className="featured-reel-iframe"
+            />
+          </div>
+          <div className="featured-reel-embed glass">
+            <iframe
+              src="https://www.instagram.com/p/DhIoil-i8WZ/embed/captioned/"
+              title="Featured Instagram Post 1"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              scrolling="no"
+              className="featured-reel-iframe"
+            />
+          </div>
+          <div className="featured-reel-embed glass">
+            <iframe
+              src="https://www.instagram.com/p/DYHfVDgyw6Q/embed/captioned/"
+              title="Featured Instagram Post 2"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              scrolling="no"
+              className="featured-reel-iframe"
+            />
+          </div>
+          <div className="featured-reel-embed glass">
+            <iframe
+              src="https://www.instagram.com/p/DgxRgR2u5QK/embed/captioned/"
+              title="Featured Instagram Post 3"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              scrolling="no"
+              className="featured-reel-iframe"
+            />
+          </div>
+          <div className="featured-reel-embed glass">
+            <iframe
+              src="https://www.instagram.com/p/DhXih00i7ZV/embed/captioned/"
+              title="Featured Instagram Post 4"
+              loading="lazy"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              scrolling="no"
+              className="featured-reel-iframe"
+            />
+          </div>
         </div>
       </div>
     </section>
