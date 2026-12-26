@@ -40,11 +40,11 @@ export const services = [
 ] as const
 
 export const projects = [
-  { slug: 'kinetic-brand-film', title: 'Kinetic Brand Film', category: 'Commercial Films', year: 'Concept', tone: 'violet', summary: 'A conceptual case-study frame exploring pace, precision camera movement, and modern commercial film structure.', image: '/assets/projects/kinetic-brand-film.jpg' },
-  { slug: 'human-light', title: 'Human / Light', category: 'Photography', year: 'Concept', tone: 'silver', summary: 'A conceptual editorial portrait series shaped by directional studio lighting, contrast, and unhurried human presence.', image: '/assets/projects/human-light.jpg' },
-  { slug: 'objects-in-motion', title: 'Objects in Motion', category: 'Brand Campaigns', year: 'Concept', tone: 'amber', summary: 'A conceptual campaign treatment focused on material detail, controlled lighting, and purposeful product storytelling.', image: '/assets/projects/objects-in-motion.jpg' },
-  { slug: 'vertical-culture', title: 'Vertical Culture', category: 'Social Content', year: 'Concept', tone: 'blue', summary: 'A conceptual social-first content architecture designed for consistent 9:16 episodic storytelling.', image: '/assets/projects/vertical-culture.jpg' },
-  { slug: 'after-dark', title: 'After Dark', category: 'Creative Productions', year: 'Concept', tone: 'rose', summary: 'A conceptual visual treatment built around shadow, atmosphere, and expressive independent art direction.', image: '/assets/projects/after-dark.jpg' },
+  { slug: 'kinetic-brand-film', title: 'Kinetic Brand Film', category: 'Commercial Films', year: 'Concept', tone: 'violet', summary: 'A conceptual case-study frame exploring pace, precision camera movement, and modern commercial film structure.', image: '/assets/projects/kinetic-brand-film.webp' },
+  { slug: 'human-light', title: 'Human / Light', category: 'Photography', year: 'Concept', tone: 'silver', summary: 'A conceptual editorial portrait series shaped by directional studio lighting, contrast, and unhurried human presence.', image: '/assets/projects/human-light-photography.webp' },
+  { slug: 'objects-in-motion', title: 'Objects in Motion', category: 'Brand Campaigns', year: 'Concept', tone: 'amber', summary: 'A conceptual campaign treatment focused on material detail, controlled lighting, and purposeful product storytelling.', image: '/assets/projects/objects-in-motion-creative-direction.webp' },
+  { slug: 'vertical-culture', title: 'Vertical Culture', category: 'Social Content', year: 'Concept', tone: 'blue', summary: 'A conceptual social-first content architecture designed for consistent 9:16 episodic storytelling.', image: '/assets/projects/vertical-culture-content-creation.webp' },
+  { slug: 'after-dark', title: 'After Dark', category: 'Creative Productions', year: 'Concept', tone: 'rose', summary: 'A conceptual visual treatment built around shadow, atmosphere, and expressive independent art direction.', image: '/assets/projects/after-dark-creative-team.webp' },
 ] as const
 
 export const process = [

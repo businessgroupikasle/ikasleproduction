@@ -141,12 +141,13 @@
 .cine-brand-logo {
   position: relative;
   z-index: 2;
-  width: clamp(56px, 12vw, 68px);
-  height: clamp(56px, 12vw, 68px);
-  border-radius: 18px;
-  box-shadow: 
-    0 10px 30px rgba(0, 0, 0, 0.8),
-    0 0 25px rgba(139, 92, 246, 0.6);
+  height: clamp(68px, 12vw, 96px);
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  object-fit: contain;
+  filter: invert(1) hue-rotate(180deg) brightness(1.08) drop-shadow(0 0 22px rgba(139, 92, 246, 0.55));
   animation: cineLogoFloat 3s ease-in-out infinite alternate;
 }
 

@@ -10,7 +10,7 @@ describe('IKASLÉ site', () => {
         <App />
       </MemoryRouter>,
     )
-    expect(await screen.findByRole('heading', { name: /we create impact/i }, { timeout: 8000 })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: /IKASLÉ/i }, { timeout: 8000 })).toBeInTheDocument()
     expect(screen.getByRole('navigation', { name: /primary navigation/i })).toBeInTheDocument()
   })
 

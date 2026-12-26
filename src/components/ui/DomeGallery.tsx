@@ -13,11 +13,11 @@ const DEFAULT_IMAGES: DomeGalleryImage[] = [
   { src: '/assets/gallery/portrait-monochrome.jpg', alt: 'Editorial Portrait — Monochrome' },
   { src: '/assets/gallery/canon-cinema-rig.jpg', alt: 'Cinema Camera Rig' },
   { src: '/assets/gallery/creative-studio-session.jpg', alt: 'Creative Direction Mood Board' },
-  { src: '/assets/projects/kinetic-brand-film.jpg', alt: 'Commercial Film Production' },
-  { src: '/assets/projects/human-light.jpg', alt: 'Human / Light Photography' },
-  { src: '/assets/projects/objects-in-motion.jpg', alt: 'Brand Campaigns — Cadence' },
-  { src: '/assets/projects/vertical-culture.jpg', alt: 'Vertical Culture — Studio Creator' },
-  { src: '/assets/projects/after-dark.jpg', alt: 'Creative Productions — Collaboration' }
+  { src: '/assets/projects/kinetic-brand-film.webp', alt: 'Commercial Film Production' },
+  { src: '/assets/projects/human-light-photography.webp', alt: 'Human / Light Photography' },
+  { src: '/assets/projects/objects-in-motion-creative-direction.webp', alt: 'Brand Campaigns — Creative Direction' },
+  { src: '/assets/projects/vertical-culture-content-creation.webp', alt: 'Vertical Culture — Studio Creator' },
+  { src: '/assets/projects/after-dark-creative-team.webp', alt: 'Creative Productions — Collaboration' }
 ];
 
 const DEFAULTS = {

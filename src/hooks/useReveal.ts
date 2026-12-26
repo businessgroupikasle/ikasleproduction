@@ -25,7 +25,12 @@ export function useReveal(containerRef: RefObject<HTMLElement | null>) {
     if (reducedMotion || typeof IntersectionObserver === 'undefined') return
 
     targets.forEach((el) => {
-      el.dataset.revealState = 'hidden'
+      const rect = el.getBoundingClientRect()
+      if (rect.top < window.innerHeight * 0.98) {
+        el.dataset.revealState = 'in'
+      } else {
+        el.dataset.revealState = 'hidden'
+      }
     })
 
     const observer = new IntersectionObserver(
@@ -37,12 +42,26 @@ export function useReveal(containerRef: RefObject<HTMLElement | null>) {
           observer.unobserve(el)
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -6% 0px' },
+      { threshold: 0.01, rootMargin: '0px 0px 40px 0px' },
     )
 
-    targets.forEach((el) => observer.observe(el))
+    targets.forEach((el) => {
+      if (el.dataset.revealState !== 'in') {
+        observer.observe(el)
+      }
+    })
+
+    // Safety fallback so scrolled/dynamic sections can never remain permanently hidden.
+    const fallbackTimer = window.setTimeout(() => {
+      targets.forEach((el) => {
+        if (el.dataset.revealState === 'hidden') {
+          el.dataset.revealState = 'in'
+        }
+      })
+    }, 1000)
 
     return () => {
+      window.clearTimeout(fallbackTimer)
       observer.disconnect()
       // Never leave content hidden if the effect is torn down mid-reveal.
       targets.forEach((el) => {

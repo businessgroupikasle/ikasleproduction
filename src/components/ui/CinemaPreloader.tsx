@@ -93,7 +93,7 @@ export function CinemaPreloader({ duration = 2000, onComplete }: CinemaPreloader
           <div className="cine-logo-wrapper">
             <div className="cine-logo-glow" aria-hidden="true" />
             <img
-              src="/assets/brand/ikasle-mark.svg"
+              src="/assets/logo.png"
               alt="IKASLÉ"
               className="cine-brand-logo"
             />

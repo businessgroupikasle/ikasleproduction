@@ -13,7 +13,7 @@ describe('CinemaPreloader Component', () => {
     // Check IKASLÉ brand logo is rendered
     const logo = screen.getByAltText('IKASLÉ')
     expect(logo).toBeInTheDocument()
-    expect(logo).toHaveAttribute('src', '/assets/brand/ikasle-mark.svg')
+    expect(logo).toHaveAttribute('src', '/assets/logo.png')
 
     // Check Camera Lens image is rendered
     const lensImg = screen.getByAltText('Camera Lens')

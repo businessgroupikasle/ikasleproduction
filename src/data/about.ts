@@ -1,19 +1,20 @@
 import { Camera, Compass, Link2, type LucideIcon } from 'lucide-react'
 
 /**
- * Copy for the About page. The wording stays close to the studio's original About text;
- * no figures or client claims are invented here.
+ * Copy for the About page — written for IKASLÉ Productions in Coimbatore, Tamil Nadu.
+ * Preserves authentic studio identity with zero invented metrics, awards, or client claims.
  */
 export const aboutHero = {
   badge: 'ABOUT / THE STUDIO',
   description:
-    'IKASLÉ Productions brings photography, filmmaking, content, and creative thinking together under one production-minded approach.',
-  metaDescription: 'Meet the creative production approach behind IKASLÉ Productions in Coimbatore.',
-  metaTags: ['Photography', 'Filmmaking', 'Content', 'Creative Thinking', 'Coimbatore Studio'],
-  focusNote: 'Coimbatore studio base · Soundstage & mobile units',
+    'IKASLÉ Productions brings photography, filmmaking, content, and creative thinking together under one production-minded approach — serving ambitious brands from Coimbatore across Tamil Nadu and India.',
+  metaDescription:
+    'Meet IKASLÉ Productions, a Coimbatore-based creative production studio delivering photography, commercial filmmaking, social content, and creative direction across Tamil Nadu and South India.',
+  metaTags: ['Photography', 'Filmmaking', 'Content', 'Creative Thinking', 'Coimbatore Studio', 'Tamil Nadu & India'],
+  focusNote: '1639/ A, 2nd Floor, Hopes, Coimbatore 641004 · Mobile units across Tamil Nadu',
 } as const
 
-/** Frames cycled in the hero viewfinder (placeholder imagery from the repo). */
+/** Frames cycled in the hero viewfinder. */
 export interface AboutFrame {
   id: string
   label: string
@@ -27,24 +28,24 @@ export const ABOUT_FRAMES: readonly AboutFrame[] = [
   {
     id: 'on-set',
     label: 'ON SET',
-    caption: 'Where the idea meets the camera',
-    image: '/assets/projects/kinetic-brand-film.jpg',
-    alt: 'Film crew shooting on a white studio set with cinema cameras and softbox lighting',
+    caption: 'Commercial film crew executing a coordinated studio shoot in Coimbatore',
+    image: '/assets/projects/kinetic-brand-film.webp',
+    alt: 'Film crew shooting a commercial on a studio set with cinema cameras and softbox lighting in Coimbatore',
     focus: 'center 55%',
   },
   {
     id: 'in-the-room',
     label: 'IN THE ROOM',
-    caption: 'Where the idea takes shape',
+    caption: 'Turning Tamil Nadu brand briefs into clear visual treatments',
     image: '/assets/gallery/creative-studio-session.jpg',
-    alt: 'Creative team pinning concept sheets to a studio wall',
+    alt: 'Creative production team reviewing visual concepts and moodboards inside the studio',
   },
   {
     id: 'behind-the-lens',
     label: 'BEHIND THE LENS',
-    caption: 'Where it gets captured',
+    caption: 'Precision optics, controlled lighting, and cinema-ready capture',
     image: '/assets/services/video-production/cine-wide.jpg',
-    alt: 'Cinema camera on a plinth beneath a single spotlight beam',
+    alt: 'Cinema camera rig lit by a single overhead spotlight inside a dark production stage',
   },
 ]
 
@@ -52,8 +53,8 @@ export const aboutManifesto = {
   eyebrow: '02 / THE APPROACH',
   statement: 'Creative thinking belongs close to the camera.',
   paragraphs: [
-    'We shape work from the first conversation through delivery. That means the visual idea stays connected to what can be made—beautifully, thoughtfully, and with purpose.',
-    'Our role can begin with a defined brief or a blank page. In both cases, we look for the clearest visual language for the story and the audience.',
+    'We shape work from the first conversation through delivery. Whether we are filming in Coimbatore, Tiruppur, Erode, Salem, Madurai, or Chennai, the creative idea stays tightly connected to what can be built on set—purposefully, cleanly, and without compromise.',
+    'Our role can begin with a defined brief or a blank page. In both cases, we craft the clearest visual language for your brand, your Tamil Nadu and national audience, and the channels where your story will live.',
   ],
 } as const
 
@@ -69,30 +70,30 @@ export const ABOUT_PRINCIPLES: readonly AboutPrinciple[] = [
     index: '01',
     icon: Camera,
     title: 'Thinking beside the camera',
-    text: 'Ideas are shaped next to the people who will shoot, edit, and finish them, so the concept and the frame stay one thing.',
+    text: 'Concept, direction, cinematography, and finishing happen inside one aligned crew—so the approved treatment and the final frame never drift apart.',
   },
   {
     index: '02',
     icon: Link2,
-    title: 'Beautiful, and buildable',
-    text: 'Every visual decision stays connected to what can actually be made, then crafted thoughtfully and with purpose.',
+    title: 'Ambitious, and buildable',
+    text: 'Every creative decision is grounded in real production planning: studio schedules, lighting setups, locations across Tamil Nadu, and multi-format delivery.',
   },
   {
     index: '03',
     icon: Compass,
     title: 'Brief or blank page',
-    text: 'We can begin with a defined brief or a blank page. Either way, we look for the clearest visual language for the story and the audience.',
+    text: 'Start with a finished campaign deck or a single rough thought. Either way, we shape a clear, commercially sharp visual direction built to perform.',
   },
 ]
 
 export const aboutProcess = {
   eyebrow: '03 / HOW WE WORK',
   title: 'FROM THE FIRST IDEA TO THE FINAL FRAME.',
-  subtitle: 'Six stages, one connected team. Roll the strip to see how a project moves from brief to delivery.',
+  subtitle: 'Six structured stages from brief to final delivery across studio and on-location shoots in Tamil Nadu and India.',
 } as const
 
 export const aboutCta = {
   eyebrow: 'READY WHEN YOU ARE',
   description:
-    'Headquartered in Coimbatore with production capabilities deployed across South India and worldwide — whether you arrive with a defined brief or a blank page, we will build the production around it.',
+    'Based in Hopes, Coimbatore with production crews travelling across Tiruppur, Erode, Salem, Madurai, Chennai, and all of India — share your brief and let us build the production around it.',
 } as const

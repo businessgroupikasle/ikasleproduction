@@ -143,7 +143,7 @@ export const PAGE_SEO: Record<string, PageSEOConfig> = {
       '@id': `${SITE_META.url}/#organization`,
       name: SITE_META.name,
       url: `${SITE_META.url}/`,
-      logo: `${SITE_META.url}/assets/brand/ikasle-mark.svg`,
+      logo: `${SITE_META.url}/assets/logo.png`,
       image: `${SITE_META.url}/assets/gallery/canon-cinema-rig.jpg`,
       description: SITE_META.defaultDescription,
       telephone: SITE_META.phoneSchema,
@@ -402,7 +402,7 @@ export const PAGE_SEO: Record<string, PageSEOConfig> = {
       'digital content production Tiruppur Erode',
     ],
     canonicalPath: '/services/content-creation',
-    image: '/assets/projects/vertical-culture.jpg',
+    image: '/assets/projects/vertical-culture-content-creation.webp',
     imageAlt: 'Vertical 9:16 social content production shoot in studio',
     structuredData: {
       '@context': 'https://schema.org',
@@ -475,7 +475,7 @@ export const PAGE_SEO: Record<string, PageSEOConfig> = {
       'IKASLÉ Productions work',
     ],
     canonicalPath: '/portfolio',
-    image: '/assets/projects/kinetic-brand-film.jpg',
+    image: '/assets/projects/kinetic-brand-film.webp',
     imageAlt: 'Selected commercial film frame from IKASLÉ Productions portfolio',
     structuredData: {
       '@context': 'https://schema.org',
@@ -507,7 +507,7 @@ export const PAGE_SEO: Record<string, PageSEOConfig> = {
       'IKASLÉ Productions work',
     ],
     canonicalPath: '/portfolio',
-    image: '/assets/projects/kinetic-brand-film.jpg',
+    image: '/assets/projects/kinetic-brand-film.webp',
     imageAlt: 'Selected commercial film frame from IKASLÉ Productions portfolio',
     structuredData: {
       '@context': 'https://schema.org',
